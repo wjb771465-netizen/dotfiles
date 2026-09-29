@@ -1,0 +1,8 @@
+anthropic.claude-code
+ms-ceintl.vscode-language-pack-zh-hans
+ms-python.debugpy
+ms-python.python
+ms-python.pylance
+ms-python.vscode-python-envs
+openai.chatgpt
+openai.codex-audio

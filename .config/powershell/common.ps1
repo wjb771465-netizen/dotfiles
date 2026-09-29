@@ -37,7 +37,7 @@ function dotfiles { git --git-dir="$HOME/.dotfiles" --work-tree="$HOME" @args }
 $DotfilesUnixOnly = @(
     '.bashrc', '.bash_logout', '.bash_login', '.bash_aliases', '.inputrc',
     '.profile', '.zshrc', 'install.sh', '.local',
-    '.claude/hooks', '.cursor/mcp.json', '.config/bash', '.config/cursor', '.config/shell'
+    '.claude/hooks', '.cursor/mcp.json', '.config/bash', '.config/shell'
 )
 
 function Test-UnixOnly([string]$Rel) {

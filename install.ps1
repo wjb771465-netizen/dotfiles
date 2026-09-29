@@ -62,6 +62,41 @@ Write-Host '==> Verifying...'
 $dirty = DF @('status', '--short')
 if ($dirty) { throw "work tree does not match HEAD:`n$dirty" }
 
+Write-Host '==> Deploying VS Code settings and extensions...'
+$vsCodeUserDir = Join-Path $env:APPDATA 'Code\User'
+$vsCodeUserSettings = Join-Path $vsCodeUserDir 'settings.json'
+New-Item -ItemType Directory -Force -Path $vsCodeUserDir | Out-Null
+$settingsSource = Join-Path $HOME '.config\vscode\settings.json'
+$settingsBackup = Join-Path $HOME '.dotfiles-backup\vscode-settings.json'
+$currentSettings = Get-Item -LiteralPath $vsCodeUserSettings -Force -ErrorAction SilentlyContinue
+if ($currentSettings -and $currentSettings.LinkType -eq 'SymbolicLink' -and $currentSettings.Target -eq $settingsSource) {
+    Write-Host '    VS Code settings link is already in place.'
+} else {
+    if ($currentSettings -and -not (Test-Path -LiteralPath $settingsBackup)) {
+        New-Item -ItemType Directory -Force -Path (Split-Path $settingsBackup) | Out-Null
+        Copy-Item -LiteralPath $vsCodeUserSettings -Destination $settingsBackup
+    }
+    if ($currentSettings) { Remove-Item -LiteralPath $vsCodeUserSettings -Force }
+    try {
+        New-Item -ItemType SymbolicLink -Path $vsCodeUserSettings -Target $settingsSource | Out-Null
+    } catch {
+        if ($currentSettings -and (Test-Path -LiteralPath $settingsBackup)) {
+            Copy-Item -LiteralPath $settingsBackup -Destination $vsCodeUserSettings -Force
+        }
+        throw
+    }
+}
+$codeCommand = Get-Command code -ErrorAction SilentlyContinue
+if ($codeCommand) {
+    foreach ($extension in Get-Content -LiteralPath (Join-Path $HOME '.config\vscode\extensions.txt')) {
+        if ($extension -and -not $extension.StartsWith('#')) {
+            & $codeCommand.Source --install-extension $extension
+            if ($LASTEXITCODE -ne 0) { throw "VS Code extension install failed: $extension" }
+        }
+    }
+} else {
+    Write-Host '    code CLI not found; install the extension list after installing VS Code.'
+}
 Write-Host '==> Merging the profile shim...'
 $template = Get-Content -LiteralPath (Join-Path $HOME '.config\powershell\profile.ps1') -Raw
 $begin    = '# >>> dotfiles >>>'

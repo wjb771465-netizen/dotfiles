@@ -66,10 +66,10 @@ FILE=$SKILL/ppt/<date>/组会M.D王俊博.pptx
 
 **务必**由用户过一遍内容；用户可自由改语义、删页、调措辞。脚本不实现排版，所以只审内容。
 
-默认用 Cursor 打开草稿，便于用户直接在编辑器里改：
+默认用 VS Code 打开草稿，便于用户直接在编辑器里改：
 
 ```bash
-cursor $DIR/session.md
+code "$DIR/session.md"
 ```
 
 ### 4. 填充
