@@ -87,6 +87,28 @@ else
   echo "==> Skipping Cursor settings (Cursor app dir not found)."
 fi
 
+# ─── VS Code user settings (symlink) ───────────────────────────────────────────
+
+VSCODE_SETTINGS_SOURCE="$HOME/.config/vscode/settings.json"
+VSCODE_SETTINGS="$HOME/Library/Application Support/Code/User/settings.json"
+if [ "$(uname)" = "Darwin" ]; then
+  echo "==> Linking VS Code settings..."
+  mkdir -p "$(dirname "$VSCODE_SETTINGS")"
+  if [ -L "$VSCODE_SETTINGS" ] && [ "$(readlink "$VSCODE_SETTINGS")" = "$VSCODE_SETTINGS_SOURCE" ]; then
+    echo "    already linked."
+  else
+    if [ -e "$VSCODE_SETTINGS" ] || [ -L "$VSCODE_SETTINGS" ]; then
+      backup="$HOME/.dotfiles-backup/vscode-settings-$(date +%Y%m%d%H%M%S).json"
+      mkdir -p "$(dirname "$backup")"
+      mv "$VSCODE_SETTINGS" "$backup"
+      echo "    backed up existing settings to $backup"
+    fi
+    ln -s "$VSCODE_SETTINGS_SOURCE" "$VSCODE_SETTINGS"
+  fi
+else
+  echo "==> Skipping VS Code settings (macOS only)."
+fi
+
 # ─── Optional: Cursor MCP servers (not installed by this script) ──────────────
 #
 # ~/.cursor/mcp.json 已包含 zotero / officecli 两个 MCP server 配置，但依赖以下

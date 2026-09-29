@@ -13,17 +13,15 @@
 | `~/.zshrc` | zsh 专用配置（macOS） |
 | `~/.config/bash/ps1_short_dir_git.sh` | bash 自定义 PS1 prompt |
 | `~/.profile` | login shell 基础配置 |
+| ~/.config/vscode/settings.json | VS Code user settings |
+| ~/.config/vscode/extensions.txt | VS Code extension IDs |
 | `~/.gitconfig` | git 全局配置及别名（`br`/`co`/`lg`/`cmm` 等） |
 | `~/.config/git/ignore` | 全局 gitignore |
-| `~/.cursor/rules/coding-style.mdc` | Cursor 代码风格规则 |
-| `~/.cursor/rules/agent-interaction.mdc` | Cursor AI 交互协议 |
-| `~/.cursor/rules/workflow-prefs.mdc` | Cursor 工作流偏好（探索/Plan/完成标准；提交走 skill） |
-| `~/.cursor/permissions.json` | Cursor Agent 终端/MCP 白名单与 Auto-review 倾向 |
 | `~/.claude/settings.json` | Claude Code 通用配置 |
 | `~/.agents/AGENTS.md` | Claude Code 与 Codex 共用的全局指令源文件 |
 | `~/.claude/CLAUDE.md` | 指向 `~/.agents/AGENTS.md` 的相对软链 |
 | `~/.codex/config.toml` | Codex 通用配置（本机文件，目前未纳入仓库） |
-| `~/.codex/AGENTS.md` | 指向 `~/.agents/AGENTS.md` 的相对软链（Cursor 不自动加载；见 workflow-prefs） |
+| `~/.codex/AGENTS.md` | 指向 `~/.agents/AGENTS.md` 的相对软链（由软链指向共享指令） |
 | `~/.agents/skills/` | 技能本体目录（cc-switch 统一存储） |
 | `~/.claude/skills/` | Claude Code 技能软链，由 cc-switch 生成；Codex 直接读取 `~/.agents/skills/` |
 | `~/.config/shell/keys.sh` | `key()` 函数，通过 pass 取 API key |
@@ -37,7 +35,7 @@
 - 全局指令只编辑 `~/.agents/AGENTS.md`；Claude Code 和 Codex 的入口软链随本仓版本化
 - `install.sh` 将 `status.showUntrackedFiles` 设为 `no`，避免日常状态检查扫描整个家目录
 - 私人技能（Ruby、Xiya 等）由 `dotfiles-private` 管理，公开技能由本仓管理，分工见下方「Skills 与插件管理」
-- Git 提交流程以 `git-commit-push` skill 为准，不要再维护平行的 Cursor git-commit rule
+- Git 提交流程以 git-commit-push skill 为准
 - **API 密钥管理**：使用 `pass` + `$(key <name>)` 取值，禁止在配置文件或对话中写明文 key。三个仓库分工见 `pass-secrets-guide.md`
 
 ## Skills 与插件管理
@@ -69,5 +67,5 @@
 ## Tech Stack
 - Shell: bash（Linux）+ zsh（macOS）双栈
 - 包管理: conda（miniconda3），默认激活 `jsbsim` 环境
-- 编辑器: VS Code / Cursor（均配置为 git 默认编辑器）
+- 编辑器: VS Code；Git 默认编辑器为 code --wait
 - dotfiles 方案: bare git repo（`~/.dotfiles`），工作区为 `$HOME`

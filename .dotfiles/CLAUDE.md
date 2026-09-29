@@ -13,14 +13,12 @@
 | `~/.zshrc` | zsh 专用配置（macOS） |
 | `~/.config/bash/ps1_short_dir_git.sh` | bash 自定义 PS1 prompt |
 | `~/.profile` | login shell 基础配置 |
+| `~/.config/vscode/settings.json` | VS Code 用户设置 |
+| `~/.config/vscode/extensions.txt` | VS Code 扩展 ID 清单 |
 | `~/.gitconfig` | git 全局配置及别名（`br`/`co`/`lg`/`cmm` 等） |
 | `~/.config/git/ignore` | 全局 gitignore |
-| `~/.cursor/rules/coding-style.mdc` | Cursor 代码风格规则 |
-| `~/.cursor/rules/agent-interaction.mdc` | Cursor AI 交互协议 |
-| `~/.cursor/rules/workflow-prefs.mdc` | Cursor 工作流偏好（探索/Plan/完成标准；提交走 skill） |
-| `~/.cursor/permissions.json` | Cursor Agent 终端/MCP 白名单与 Auto-review 倾向 |
 | `~/.claude/settings.json` | Claude Code 通用配置 |
-| `~/.claude/CLAUDE.md` | Claude Code 用户级偏好（Cursor 不自动加载；见 workflow-prefs） |
+| `~/.claude/CLAUDE.md` | Claude Code 用户级偏好（由软链指向共享指令） |
 | `~/.agents/skills/` | 技能本体目录（cc-switch 统一存储） |
 | `~/.claude/skills/` | 技能软链，由 cc-switch 生成指向 `~/.agents/skills/` |
 | `~/.config/shell/keys.sh` | `key()` 函数，通过 pass 取 API key |
@@ -33,7 +31,7 @@
 - 私有配置（`~/.dotfiles-private/`）独立管理，不进入此 repo
 - `git status` 默认隐藏未跟踪文件（`status.showUntrackedFiles no`）
 - 私人技能（Ruby、Xiya 等）由 `dotfiles-private` 管理，公开技能由本仓管理，分工见下方「Skills 与插件管理」
-- Git 提交流程以 `git-commit-push` skill 为准，不要再维护平行的 Cursor git-commit rule
+- Git 提交流程以 git-commit-push skill 为准
 - **API 密钥管理**：使用 `pass` + `$(key <name>)` 取值，禁止在配置文件或对话中写明文 key。三个仓库分工见 `pass-secrets-guide.md`
 
 ## Skills 与插件管理
@@ -65,5 +63,5 @@
 ## Tech Stack
 - Shell: bash（Linux）+ zsh（macOS）双栈
 - 包管理: conda（miniconda3），默认激活 `jsbsim` 环境
-- 编辑器: VS Code / Cursor（均配置为 git 默认编辑器）
+- 编辑器: VS Code；Git 默认编辑器为 code --wait
 - dotfiles 方案: bare git repo（`~/.dotfiles`），工作区为 `$HOME`

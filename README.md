@@ -29,24 +29,20 @@
   - 丰富的别名：`br`/`co`/`df`/`st`/`lg`/`cmm`/`rbi` 等
   - `lg` 系列格式化日志（彩色、图形、缩写哈希）
   - `pull.rebase = true`
-  - VS Code / Cursor 作为默认编辑器
+  - VS Code 作为默认编辑器
 - **`.config/git/ignore`** — 全局 gitignore（OS 垃圾文件、Python/C++ 产物、编辑器临时文件、Jupyter checkpoints）
 
-### Cursor IDE
+### VS Code
 
-- **`.cursor/rules/coding-style.mdc`** — 代码风格：禁止冗余防御代码、空 except、过多中间变量
-- **`.cursor/rules/agent-interaction.mdc`** — AI 交互协议：遇矛盾时停止报告
-- **`.cursor/rules/workflow-prefs.mdc`** — 探索问答、Plan、改动范围、完成标准；提交走 git-commit-push skill
-- **`.cursor/permissions.json`** — Agent 终端/MCP 白名单 + Auto-review 倾向（Settings → Agents → Approvals & Execution 需开启 Run Mode）
-
-Cursor 也会从 `~/.claude/skills/` 加载 Skills（与 Claude Code 共用，无需复制到 `~/.cursor/skills/`）。
-
+- .config/vscode/settings.json — 用户设置，包含主题、配色和 Markdown 文件关联。
+- .config/vscode/extensions.txt — 扩展 ID 清单，由平台安装脚本安装。
+- proxy on/off/auto/status 会同步切换 shell 和 VS Code 代理设置。
 ### Claude Code
 
 - **`.claude/settings.json`** — CC 通用配置（theme、hooks 等）
-- **`.claude/CLAUDE.md`** — CC 用户级偏好（Cursor 不自动加载此文件；对应内容在 `workflow-prefs.mdc`）
+- **`.claude/CLAUDE.md`** — CC 用户级偏好（用户级偏好）
 - **`.claude/skills/context/`** — `/context` 技能：自动生成/更新 CLAUDE.md 和 README.md
-- **`.claude/skills/git-commit-push/`** — 提交/推送技能（Cursor 与 CC 共用）
+- **`.claude/skills/git-commit-push/`** — 提交/推送技能
 
 私人技能（如 `~/.claude/skills/Ruby/`）存放在独立的私有 repo `dotfiles-private`，通过 `install.sh` 可选安装，不进入此 repo。
 
