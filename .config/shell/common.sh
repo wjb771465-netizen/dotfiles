@@ -80,6 +80,7 @@ export HOMEBREW_NO_AUTO_UPDATE=1
 
 # ─── Proxy ───
 [[ -f ~/.config/shell/proxy.sh ]] && source ~/.config/shell/proxy.sh
+[[ -f ~/.config/shell/mihomo.sh ]] && source ~/.config/shell/mihomo.sh
 
 # ─── Conda (lazy) ───
 # 第一次调用 conda 时再注入 shell hook（bash/zsh 各自不同）

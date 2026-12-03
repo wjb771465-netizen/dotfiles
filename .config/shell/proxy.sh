@@ -6,6 +6,8 @@ PROXY_PORT="${PROXY_PORT:-7892}"
 PROXY_LATENCY_URL="${PROXY_LATENCY_URL:-https://www.google.com/generate_204}"
 PROXY_LATENCY_FALLBACK_URL="${PROXY_LATENCY_FALLBACK_URL:-http://connectivitycheck.platform.hicloud.com/generate_204}"
 PROXY_LATENCY_TIMEOUT="${PROXY_LATENCY_TIMEOUT:-5}"
+PROXY_GITHUB_URL="${PROXY_GITHUB_URL:-https://github.com/robots.txt}"
+PROXY_GITHUB_TIMEOUT="${PROXY_GITHUB_TIMEOUT:-12}"
 _PROXY_CURSOR_SETTINGS="$HOME/Library/Application Support/Cursor/User/settings.json"
 
 _proxy_probe() {
@@ -15,9 +17,10 @@ _proxy_probe() {
 # 对单个 URL 测 RTT；成功把秒数写进 _proxy_latency_secs，失败返回 curl 退出码。
 # 临时去掉 ALL_PROXY：同端口 socks5 会让 curl 优先走 SOCKS 并卡住。
 _proxy_curl_latency() {
+    local url="$1" timeout="${2:-$PROXY_LATENCY_TIMEOUT}"
     _proxy_latency_secs=$(env -u ALL_PROXY -u all_proxy curl -o /dev/null -sS -w '%{time_total}' \
-        --connect-timeout "$PROXY_LATENCY_TIMEOUT" --max-time "$PROXY_LATENCY_TIMEOUT" \
-        "$1" 2>/dev/null) || return $?
+        --connect-timeout "$timeout" --max-time "$timeout" \
+        "$url" 2>/dev/null) || return $?
     [[ -n "$_proxy_latency_secs" ]]
 }
 
@@ -27,7 +30,7 @@ _proxy_check_latency() {
     local primary="$PROXY_LATENCY_URL" fallback="$PROXY_LATENCY_FALLBACK_URL"
     local ec label
 
-    _proxy_curl_latency "$primary"
+    _proxy_curl_latency "$primary" "$timeout"
     ec=$?
     if (( ec == 0 )); then
         awk -v s="$_proxy_latency_secs" -v via="$via" \
@@ -36,7 +39,7 @@ _proxy_check_latency() {
     fi
     if (( ec == 28 )); then label="TIMEOUT (>${timeout}s)"; else label="FAIL (curl $ec)"; fi
 
-    _proxy_curl_latency "$fallback"
+    _proxy_curl_latency "$fallback" "$timeout"
     ec=$?
     if (( ec == 0 )); then
         awk -v s="$_proxy_latency_secs" -v via="$via" -v label="$label" \
@@ -47,6 +50,25 @@ _proxy_check_latency() {
         echo "latency: $label google; TIMEOUT (>${timeout}s) cn [$via]"
     else
         echo "latency: $label google; FAIL (curl $ec) cn [$via]"
+    fi
+    return 1
+}
+
+# 单独测 GitHub 连通性与延迟（阈值更宽松，避免 TLS 握手偶发慢误报）。
+_proxy_check_github() {
+    local via="${HTTP_PROXY:-direct}" timeout="$PROXY_GITHUB_TIMEOUT" ec
+
+    _proxy_curl_latency "$PROXY_GITHUB_URL" "$timeout"
+    ec=$?
+    if (( ec == 0 )); then
+        awk -v s="$_proxy_latency_secs" -v via="$via" \
+            'BEGIN { printf "github latency: %.0f ms [%s]\n", s * 1000, via }'
+        return 0
+    fi
+    if (( ec == 28 )); then
+        echo "github latency: TIMEOUT (>${timeout}s) [$via]"
+    else
+        echo "github latency: FAIL (curl $ec) [$via]"
     fi
     return 1
 }
@@ -127,8 +149,11 @@ print('cursor http.proxySupport:', d.get('http.proxySupport', '<unset>'))
             fi
             _proxy_check_latency
             ;;
+        github|gh)
+            _proxy_check_github
+            ;;
         *)
-            echo "usage: proxy {on|off|status|auto} [port]" >&2
+            echo "usage: proxy {on|off|status|github|auto} [port]" >&2
             return 1
             ;;
     esac
