@@ -76,7 +76,6 @@ _proxy_check_github() {
 _proxy_shell_on() {
     export HTTP_PROXY="http://127.0.0.1:$1"
     export HTTPS_PROXY="http://127.0.0.1:$1"
-    export ALL_PROXY="socks5://127.0.0.1:$1"
     export NO_PROXY="localhost,127.0.0.1,*.local"
 }
 

@@ -18,7 +18,6 @@ function _proxy_probe([int]$Port = $env:PROXY_PORT) {
 function _proxy_shell_on([int]$Port = $env:PROXY_PORT) {
     $env:HTTP_PROXY  = "http://127.0.0.1:$Port"
     $env:HTTPS_PROXY = "http://127.0.0.1:$Port"
-    $env:ALL_PROXY   = "socks5://127.0.0.1:$Port"
     $env:NO_PROXY    = 'localhost,127.0.0.1,*.local'
 }
 
