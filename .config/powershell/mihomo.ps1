@@ -3,6 +3,9 @@
 # and the Windows service (default mihomo) without requiring python3.
 # ASCII only: Windows PowerShell 5.1 parses BOM-less .ps1 files as ANSI.
 
+# Set UTF-8 stdout on profile load before any command locks redirected stdout to CP936.
+try { [Console]::OutputEncoding = [System.Text.Encoding]::UTF8 } catch {}
+
 function _mihomo_default_group {
     return [char]::ConvertFromUtf32(0x1F530) + " $([char]0x9009)$([char]0x62E9)$([char]0x8282)$([char]0x70B9)"
 }
@@ -118,10 +121,12 @@ function _mihomo_group_delay([string]$Group, [string]$Url, [int]$TimeoutMs) {
 }
 
 function _mihomo_verify_github($Cfg) {
+    $curlBin = 'C:\Program Files\Git\mingw64\bin\curl.exe'
+    if (-not (Test-Path -LiteralPath $curlBin)) { $curlBin = 'curl.exe' }
     $prevAll = [Environment]::GetEnvironmentVariable('ALL_PROXY', 'Process')
     try {
         Remove-Item env:ALL_PROXY -ErrorAction SilentlyContinue
-        $out = & curl.exe -o NUL -sS -w '%{time_total}' `
+        $out = & $curlBin -o NUL -sS -w '%{time_total}' `
             -x "http://127.0.0.1:$($Cfg.ProxyPort)" `
             --connect-timeout $Cfg.VerifyTimeout `
             --max-time $Cfg.VerifyTimeout `

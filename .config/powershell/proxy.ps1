@@ -19,10 +19,12 @@ function _proxy_probe([int]$Port = $env:PROXY_PORT) {
 }
 
 function _proxy_curl_latency([string]$Url, [int]$Timeout = [int]$env:PROXY_LATENCY_TIMEOUT) {
+    $curlBin = 'C:\Program Files\Git\mingw64\bin\curl.exe'
+    if (-not (Test-Path -LiteralPath $curlBin)) { $curlBin = 'curl.exe' }
     $prevAll = [Environment]::GetEnvironmentVariable('ALL_PROXY', 'Process')
     try {
         Remove-Item env:ALL_PROXY -ErrorAction SilentlyContinue
-        $out = & curl.exe -o NUL -sS -w '%{time_total}' `
+        $out = & $curlBin -o NUL -sS -w '%{time_total}' `
             --connect-timeout $Timeout --max-time $Timeout `
             $Url 2>$null
         $ec = $LASTEXITCODE
