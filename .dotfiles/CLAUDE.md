@@ -28,6 +28,7 @@
 | `~/install.ps1` | Windows 安装脚本（bare repo + checkout + profile 合并） |
 | `~/.config/powershell/common.ps1` | PowerShell 别名/函数/PATH/prompt |
 | `~/.config/powershell/proxy.ps1` | PowerShell 代理开关（探测 127.0.0.1:7892） |
+| `~/.config/powershell/mihomo.ps1` | PowerShell mihomo 控制面管理（节点测速/切换/服务启停/日志） |
 | `~/.config/powershell/profile.ps1` | profile shim 模板（`# >>> dotfiles >>>` 标记块） |
 | `~/Documents/WindowsPowerShell/profile.ps1` | PS 5.1 profile 入口（install.ps1 生成，不入 git） |
 | `~/Documents/PowerShell/profile.ps1` | PowerShell 7 profile 入口（同上） |

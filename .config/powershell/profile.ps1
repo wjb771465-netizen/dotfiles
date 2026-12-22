@@ -10,4 +10,6 @@ $dotfilesCommon = Join-Path $HOME '.config\powershell\common.ps1'
 if (Test-Path -LiteralPath $dotfilesCommon) { . $dotfilesCommon }
 $dotfilesProxy = Join-Path $HOME '.config\powershell\proxy.ps1'
 if (Test-Path -LiteralPath $dotfilesProxy) { . $dotfilesProxy }
+$dotfilesMihomo = Join-Path $HOME '.config\powershell\mihomo.ps1'
+if (Test-Path -LiteralPath $dotfilesMihomo) { . $dotfilesMihomo }
 # <<< dotfiles <<<
