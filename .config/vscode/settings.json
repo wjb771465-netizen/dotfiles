@@ -16,5 +16,6 @@
     "http.proxySupport": "override",
     "http.proxy": "http://127.0.0.1:7892",
     "http.proxyStrictSSL": false,
-    "git.openRepositoryInParentFolders": "never"
+    "git.openRepositoryInParentFolders": "never",
+    "terminal.integrated.mouseWheelScrollSensitivity": 3
 }
